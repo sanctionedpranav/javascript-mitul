@@ -10,7 +10,7 @@ function createOrder() {
 function processPayment(orderId) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
-      var successfulPayment = false;
+      var successfulPayment = true;
       if (successfulPayment) {
         console.log("Payment processed Your order Id is: ", orderId);
         resolve("PAY501");
@@ -39,19 +39,13 @@ function sendConfirmation(status) {
   });
 }
 
-createOrder()
-  .then((orderId) => {
-    return processPayment(orderId);
-  })
-  .then((paymentId) => {
-    return inventoryUpdate(paymentId);
-  })
-  .then((inventoryStatus) => {
-    return sendConfirmation(inventoryStatus);
-  })
-  .then((finalMessage) => {
-    console.log(finalMessage);
-  })
-  .catch((err) => {
-    console.log(err);
-  });
+async function placeOrder() {
+  const orderId = await createOrder();
+  const paymentId = await processPayment(orderId);
+  const inventoryStatus = await inventoryUpdate(paymentId);
+  const finalMessage = await sendConfirmation(inventoryStatus);
+
+  console.log((finalMessage));
+}
+
+placeOrder();

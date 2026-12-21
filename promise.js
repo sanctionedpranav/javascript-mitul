@@ -49,3 +49,13 @@ async function placeOrder() {
 }
 
 placeOrder();
+
+
+
+
+
+
+
+var response = [];
+
+var items = response;

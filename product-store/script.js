@@ -12,10 +12,10 @@ async function fetchProducts() {
 
     products.map((product) => {
       productContainer.innerHTML += `
-            <div class="product-card>
-                <img src="${product.image}" alt="${product.title}"/>
+            <div class="product-card">
+                <img src='${product.image}' alt="${product.title}"/>
 
-                <p class="title">${product.title}</p>
+                <h3 class="title">${product.title}</h3>
                 <p class="price">${product.price} </p>
                 
                 <p>Rating: ${product?.rating?.rate}</p>

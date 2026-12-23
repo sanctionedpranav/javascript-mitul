@@ -3,8 +3,17 @@ const productContainer = document.getElementById("product-container");
 const status = document.getElementById("status");
 
 async function fetchProducts() {
+  const productUrl = "https://fakestoreapi.com/products/add";
   try {
-    const response = await fetch("https://fakestoreapi.com/products");
+    const response = await fetch(`${productUrl}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(newProducts)
+      }
+    );
 
     const products = await response.json();
 

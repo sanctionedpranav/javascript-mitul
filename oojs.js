@@ -77,32 +77,91 @@
 // mitul.showDetails();
 // supreet.showDetails();
 
-function Employee(name, salary, department) {
+// function Employee(name, salary, department) {
+//   this.name = name;
+//   this.salary = salary;
+//   this.department = department;
+// }
+
+// Employee.prototype.showDetails = function () {
+//   console.log("Name: ", this.name);
+//   console.log("Salary: ", this.salary);
+//   console.log("Department", this.department);
+// };
+
+// Employee.prototype.calculateSalary = function () {
+//   return this.salary * 12;
+// };
+
+// var pranav = new Employee("Pranav", 10000, "IT");
+// var mitul = new Employee("Mitul", 10000, "IT");
+// var supreet = new Employee("Supreet", 10000, "IT");
+// var abc = {};
+
+// console.log(pranav instanceof Employee);
+// console.log(mitul instanceof Employee);
+// console.log(supreet instanceof Employee);
+// console.log(abc instanceof Employee);
+
+// function introduce(role, city){
+//   console.log(`${this.name} works as ${role} in ${city}`);
+// }
+
+// var user = {
+//   name: "Pranav"
+// }
+
+// var completeIntro = introduce.bind(user, "Delhi");
+
+// completeIntro("SDE");
+
+
+
+
+
+function Person(name) {
   this.name = name;
-  this.salary = salary;
-  this.department = department;
 }
 
-Employee.prototype.showDetails = function () {
-  console.log("Name: ", this.name);
-  console.log("Salary: ", this.salary);
-  console.log("Department", this.department);
+Person.prototype.introduce = function () {
+  console.log(`My name is ${this.name}`);
 };
 
-Employee.prototype.calculateSalary = function () {
-  return this.salary * 12;
+
+function Employee(name, salary) {
+    Person.call(this, name);
+    this.salary = salary;
+}
+
+Employee.prototype = Object.create(Person.prototype);
+Employee.prototype.constructor = Employee;
+
+Employee.prototype.work = function () {
+    console.log(`${this.name} is working`);
 };
 
-var pranav = new Employee("Pranav", 10000, "IT");
-var mitul = new Employee("Mitul", 10000, "IT");
-var supreet = new Employee("Supreet", 10000, "IT");
-var abc = {};
+function Developer(name, salary, language) {
+    Employee.call(this, name, salary);
+    this.language = language;
+}
 
-console.log(pranav instanceof Employee);
-console.log(mitul instanceof Employee);
-console.log(supreet instanceof Employee);
-console.log(abc instanceof Employee);
+Developer.prototype = Object.create(Employee.prototype);
+Developer.prototype.constructor = Developer;
+
+Developer.prototype.code = function () {
+    console.log(`${this.name} is coding in ${this.language}`);
+};
 
 
 
+const pranav = new Developer(
+    "Pranav",
+    80000,
+    "JavaScript"
+);
 
+pranav.introduce();
+pranav.work();
+pranav.code();
+
+console.log(pranav.__proto__.__proto__ === Employee.prototype);
